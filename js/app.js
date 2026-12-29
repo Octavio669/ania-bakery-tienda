@@ -9,7 +9,7 @@
   const NUMERO = WHATSAPP_NUMBER.replace(/\D/g, "");
   const producto = id => PRODUCTOS.find(p => p.id === id);
   const precioDe = p => (Number.isFinite(p.precio) && p.precio > 0 ? p.precio : null);
-  const esSF = p => p.cat === "sugar-free";
+  const esSF = p => p.cat === "sugar-free" || !!p.sf;
 
   /* ---------- Estado (se recuerda en este navegador) ---------- */
   const CLAVE = "ania.pedido.v1";
@@ -59,11 +59,11 @@
   /* ---------- Catálogo y filtros ---------- */
   let filtro = "todos";
 
-  function bloque(lista, titulo) {
+  function bloque(lista, titulo, nota) {
     const con = lista.filter(p => p.foto), sin = lista.filter(p => !p.foto), n = con.length;
     // En escritorio, las primeras tarjetas crecen para que ninguna fila quede coja
     const cols = n % 3 === 0 ? "tres" : n % 4 === 3 ? "destaca" : n % 4 === 2 && n > 2 ? "destaca dobles" : n % 3 === 2 && n % 4 ? "tres destaca" : "";
-    return `${titulo ? `<h3 class="sub">${esc(titulo)}</h3>` : ""}
+    return `${titulo ? `<h3 class="sub">${esc(titulo)}</h3>` : ""}${nota ? `<p class="nota">${esc(nota)}</p>` : ""}
       <div class="bloque ${con.length && con.length < 3 && sin.length ? (con.length === 2 ? "pocas dos" : "pocas") : ""}">
         ${con.length ? `<div class="grid ${cols}">${con.map((p, i) => tarjeta(p, i < (cols.includes("dobles") ? 2 : cols.includes("destaca") ? 1 : 0))).join("")}</div>` : ""}
         ${sin.length ? `<div class="carta ${sin.length % 2 ? "impar" : ""} ${sin.length < 5 ? "corta" : ""}">${sin.map(renglon).join("")}</div>` : ""}
@@ -77,7 +77,7 @@
       const lista = PRODUCTOS.filter(p => p.cat === c.id), subs = [...new Set(lista.map(p => p.sub))];
       return `<div class="grupo"><div class="in">
         <header><h2>${c.nombre}</h2><p>${c.texto}</p></header>
-        ${subs.map(s => bloque(lista.filter(p => p.sub === s), s)).join("")}
+        ${subs.map(s => bloque(lista.filter(p => p.sub === s), s, c.notas?.[s])).join("")}
       </div></div>`;
     }).join("");
     pintarTarjetas();
@@ -144,7 +144,10 @@
         <p>Elige tu primer antojo del menú y lo guardamos.</p><button class="btn choco" data-cerrar data-ir="todos">Ver el menú</button></div>`;
 
     $("#total").textContent = textoTotal();
-    $("#ayuda-total").textContent = metodo() === "delivery" ? "El costo del delivery se confirma por WhatsApp." : "";
+    $("#ayuda-total").textContent = [
+      carrito.some(l => producto(l.id).cat === "encargo") && "Llevas productos por encargo: las tortas se piden con un día de anticipación.",
+      metodo() === "delivery" && "El costo del delivery se confirma por WhatsApp.",
+    ].filter(Boolean).join(" ");
     prepararEnvio();
   }
 
@@ -159,7 +162,7 @@
       ...carrito.map(l => {
         const p = producto(l.id), precio = precioDe(p);
         // La categoría distingue productos con nombre parecido (p. ej. tequeños congelados y del Deli)
-        const tipo = { "sugar-free": " (Sugar Free)", congelados: " (Congelado)", deli: " (Menú Deli)" }[p.cat] || "";
+        const tipo = (esSF(p) && !/sugar free/i.test(p.nombre) ? " (Sugar Free)" : "") + ({ congelados: " (Congelado)", deli: " (Menú Deli)", encargo: " (Por encargo)" }[p.cat] || "");
         const cont = /^(Paquete de )?\d+ unidades/.test(p.desc) ? `, ${p.desc.match(/\d+/)[0]} und` : "";
         return `• ${l.cant} x ${p.nombre}${cont}${tipo}: ${precio === null ? "por consultar" : usd(precio * l.cant)}`;
       }), "",

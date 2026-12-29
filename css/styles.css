@@ -75,6 +75,7 @@ section,footer{scroll-margin-top:var(--alto)}
 .grupo header p{color:var(--suave);margin-top:8px;max-width:60ch}
 .grupo .sub{font-size:24px;margin:0 0 14px}
 .bloque+.sub{margin-top:36px}
+.grupo .nota{color:var(--suave);max-width:60ch;margin:-6px 0 16px}
 h4{margin:0;font:600 19px/1.15 var(--titulo);letter-spacing:-.015em;text-wrap:balance}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--borde);border-radius:var(--r);overflow:hidden;transition:border-color .2s,box-shadow .2s}
@@ -249,6 +250,7 @@ dialog[open]::backdrop{animation:aparece .25s}
   .grid.destaca .ancha .info{flex:none}
   .grid.destaca .ancha h4{font-size:27px}
   .grupo{padding-block:56px 68px}
+  .filtros{gap:7px}.filtros button{padding:0 13px;font-size:14px}
   .info{padding:18px 16px 16px}h4{font-size:21px}.info p{font-size:15px}
   .card.on .paso{width:auto}.card.on .pie{flex-wrap:nowrap}
   .grid+.carta{margin-top:20px}
