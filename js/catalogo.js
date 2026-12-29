@@ -98,7 +98,7 @@ const PRODUCTOS = [
   { id: "sf-chocolate-muffins", cat: "sugar-free", sub: "Secos", nombre: "Chocolate Muffins", precio: 5.50, foto: "muffin-chocolate.webp", desc: "Muffin de chocolate con chips." },
   { id: "sf-carrot-muffins", cat: "sugar-free", sub: "Secos", nombre: "Carrot Muffins", precio: 4.50, foto: "muffin-zanahoria.webp", llena: true, desc: "Muffin de zanahoria con cubierta cremosa." },
   { id: "sf-choco-parchita", cat: "sugar-free", sub: "Fríos", nombre: "Choco Parchita", precio: 9.50, foto: "choco-parchita.webp", llena: true, desc: "Chocolate con el toque ácido de la parchita." },
-  { id: "sf-cheesecake-fresa", cat: "sugar-free", sub: "Fríos", nombre: "Cheesecake de Fresa", precio: 9.50, foto: "cheesecake-fresa.webp", desc: "Cremoso de queso con fresa." },
+  { id: "sf-cheesecake-fresa", cat: "sugar-free", sub: "Fríos", nombre: "Cheesecake de Fresa", precio: 9.50, foto: "cheesecake-fresa-sf.webp", llena: true, desc: "Cremoso de queso con fresa." },
   { id: "sf-tiramisu", cat: "sugar-free", sub: "Fríos", nombre: "Tiramisú SF", precio: 9.50, foto: "tiramisu.webp", llena: true, desc: "Nuestro tiramisú, sin azúcar." },
   { id: "sf-tres-leches-coco", cat: "sugar-free", sub: "Fríos", nombre: "Tres Leches de Coco", precio: 9.50, foto: "tres-leches-coco.webp", llena: true, desc: "Tres leches con coco." },
   { id: "sf-chocolate", cat: "sugar-free", sub: "Fríos", nombre: "Chocolate SF", precio: 9.50, desc: "Postre frío de chocolate." },
@@ -106,7 +106,7 @@ const PRODUCTOS = [
   { id: "sf-lemon-cake", cat: "sugar-free", sub: "Coffee Cake", nombre: "Coffee Cake de Limón", precio: 5.50, foto: "lemon-cake.webp", llena: true, desc: "Porción con limón, chía y chocolate blanco sin azúcar. Contiene almendra." },
   { id: "torta-naranja", cat: "sugar-free", sub: "Coffee Cake", nombre: "Coffee Cake de Naranja", precio: 5.50, foto: "torta-naranja.webp", llena: true, desc: "Porción de naranja con chocolate sin azúcar." },
   { id: "torta-zanahoria", cat: "sugar-free", sub: "Coffee Cake", nombre: "Coffee Cake de Zanahoria", precio: 9.00, foto: "torta-zanahoria.webp", llena: true, desc: "Porción con canela, pasas y nueces. Contiene nueces y almendra." },
-  { id: "sf-banana-bread", cat: "sugar-free", sub: "Coffee Cake", nombre: "Coffee Cake de Banana", precio: 5.50, foto: "banana-bread.webp", desc: "Porción de banana con chocolate sin azúcar." },
+  { id: "sf-banana-bread", cat: "sugar-free", sub: "Coffee Cake", nombre: "Coffee Cake de Banana", precio: 5.50, foto: "coffee-cake-banana.webp", llena: true, desc: "Porción de banana con chocolate sin azúcar." },
 
   // ---------- Por Encargo ----------
   { id: "enc-cheesecake-fresa", cat: "encargo", sub: "Tortas enteras", nombre: "Cheesecake de Fresa 2100 g", precio: 60.00, foto: "cheesecake-fresa.webp", desc: "Con fresa y queso crema de cabra." },
@@ -129,7 +129,7 @@ const PRODUCTOS = [
   { id: "enc-cc-limon", cat: "encargo", sub: "Coffee Cakes enteros", sf: true, nombre: "Coffee Cake de Limón 800 g", precio: 40.00, foto: "lemon-cake.webp", llena: true, desc: "Con chía y chocolate blanco sin azúcar. Contiene almendra." },
   { id: "enc-cc-zanahoria", cat: "encargo", sub: "Coffee Cakes enteros", sf: true, nombre: "Coffee Cake de Zanahoria 1700 g", precio: 45.00, foto: "torta-zanahoria-entera.webp", llena: true, desc: "Con canela, pasas y queso crema. Contiene nueces." },
   { id: "enc-cc-naranja", cat: "encargo", sub: "Coffee Cakes enteros", sf: true, nombre: "Coffee Cake de Naranja 800 g", precio: 40.00, foto: "torta-naranja.webp", llena: true, desc: "Con naranja y chocolate sin azúcar." },
-  { id: "enc-cc-banana", cat: "encargo", sub: "Coffee Cakes enteros", sf: true, nombre: "Coffee Cake de Banana 1000 g", precio: 40.00, foto: "banana-bread.webp", desc: "Con banana y chocolate sin azúcar." },
+  { id: "enc-cc-banana", cat: "encargo", sub: "Coffee Cakes enteros", sf: true, nombre: "Coffee Cake de Banana 1000 g", precio: 40.00, foto: "coffee-cake-banana.webp", llena: true, desc: "Con banana y chocolate sin azúcar." },
   { id: "pan-campesino", cat: "encargo", sub: "Panes y donuts", nombre: "Pan Campesino", precio: 7.50, foto: "pan-campesino.webp", desc: "Hogaza rústica de corteza dorada, libre de gluten." },
   { id: "pan-gallego", cat: "encargo", sub: "Panes y donuts", nombre: "Pan Gallego", precio: 5.50, foto: "pan-gallego.webp", desc: "Pan redondo con su moño tradicional, libre de gluten." },
   { id: "pan-multicereal", cat: "encargo", sub: "Panes y donuts", nombre: "Pan Multicereal", precio: 8.00, foto: "pan-multicereal.webp", desc: "Con cereales y semillas, sin gluten." },
