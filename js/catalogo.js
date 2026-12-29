@@ -61,6 +61,8 @@ const PRODUCTOS = [
   { id: "galletas-limon-pack", cat: "secos", nombre: "Galletas de Limón Pack", precio: 8.00, foto: "galletas-limon.webp", llena: true, desc: "Paquete de galletas de limón, libres de gluten." },
   { id: "cinnamon-rolls", cat: "secos", nombre: "Cinnamon Rolls", precio: 6.00, foto: "cinnamon-roll.webp", llena: true, desc: "Masa enrollada con canela y glaseado por encima." },
   { id: "rollitos-canela", cat: "secos", nombre: "Rollitos de Canela", precio: 4.50, foto: "rollitos-canela.webp", llena: true, desc: "Rollitos de masa sin gluten con canela." },
+  { id: "torta-zanahoria", cat: "secos", nombre: "Torta de Zanahoria", precio: null, foto: "torta-zanahoria.webp", llena: true, desc: "Torta de zanahoria sin gluten, con glaseado y nueces." },
+  { id: "torta-naranja", cat: "secos", nombre: "Torta de Naranja", precio: null, foto: "torta-naranja.webp", llena: true, desc: "Torta de naranja sin gluten, con cobertura de chocolate." },
 
   // ---------- Postres Fríos ----------
   { id: "tiramisu", cat: "frios", nombre: "Tiramisú", precio: 7.50, foto: "tiramisu.webp", llena: true, desc: "Capas de bizcocho sin gluten, café y crema." },
@@ -69,10 +71,11 @@ const PRODUCTOS = [
   { id: "tres-leches", cat: "frios", nombre: "Tres Leches", precio: 7.50, foto: "tres-leches.webp", desc: "Bizcocho sin gluten bañado en tres leches." },
   { id: "opera", cat: "frios", nombre: "Ópera", precio: 7.50, foto: "opera.webp", llena: true, desc: "Capas finas de bizcocho, café y chocolate." },
   { id: "frasier", cat: "frios", nombre: "Frasier", precio: 7.50, foto: "frasier.webp", llena: true, desc: "Bizcocho sin gluten, crema y fresas." },
+  { id: "milhoja", cat: "frios", nombre: "Milhoja", precio: null, foto: "milhoja.webp", llena: true, desc: "Capas de hojaldre sin gluten con crema y fresa." },
 
   // ---------- Sugar Free ----------
   { id: "sf-brownie", cat: "sugar-free", sub: "Secos", nombre: "Brownie", precio: 9.00, foto: "brownie.webp", desc: "Intenso de chocolate, sin gluten ni azúcar." },
-  { id: "sf-palmeritas", cat: "sugar-free", sub: "Secos", nombre: "Palmeritas", precio: 10.50, foto: "palmera.webp", desc: "Hojaldre crujiente, sin gluten ni azúcar." },
+  { id: "sf-palmeritas", cat: "sugar-free", sub: "Secos", nombre: "Palmeritas", precio: 10.50, foto: "palmeritas-sf.webp", llena: true, desc: "Hojaldre crujiente, sin gluten ni azúcar." },
   { id: "sf-chocolate-cookies", cat: "sugar-free", sub: "Secos", nombre: "Chocolate Cookies", precio: 4.00, foto: "chocolate-cookies.webp", llena: true, desc: "Galletas de chocolate." },
   { id: "sf-chips-cookies", cat: "sugar-free", sub: "Secos", nombre: "Chocolate Chips Cookies", precio: 4.00, foto: "galleta-chips.webp", llena: true, desc: "Galletas con chips de chocolate." },
   { id: "sf-galleta-limon", cat: "sugar-free", sub: "Secos", nombre: "Galleta de Limón", precio: 5.50, foto: "galleta-limon-sf.webp", llena: true, desc: "Galleta cítrica de limón." },
