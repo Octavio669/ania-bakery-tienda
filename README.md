@@ -3,7 +3,7 @@
 Tienda online con pedidos por WhatsApp. HTML, CSS y JavaScript, sin instalación ni compilación: abre `index.html` en el navegador o publica la carpeta en GitHub Pages.
 
 - **WhatsApp, precios, productos y horario:** `js/catalogo.js`
-- **Fotos:** `img/`. Para darle foto a un producto, guarda el archivo ahí y agrega `foto: "archivo.webp"` a su línea en el catálogo.
+- **Fotos:** `img/`. Para darle foto a un producto, guarda el archivo ahí y agrega `foto: "archivo.webp"` a su línea en el catálogo. Los productos sin foto están ocultos; para mostrarlos, cambia `MOSTRAR_SIN_FOTO` a `true`.
 - **Estilos:** `css/styles.css`
 - **Carrito y mensaje de WhatsApp:** `js/app.js`
 

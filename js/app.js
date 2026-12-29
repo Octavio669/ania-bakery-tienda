@@ -7,7 +7,11 @@
   const usd = n => "$" + n.toFixed(2);
 
   const NUMERO = WHATSAPP_NUMBER.replace(/\D/g, "");
-  const producto = id => PRODUCTOS.find(p => p.id === id);
+  // typeof: evita un error si el navegador aún guarda un catalogo.js anterior
+  const verTodos = typeof MOSTRAR_SIN_FOTO !== "undefined" && MOSTRAR_SIN_FOTO;
+  const productos = PRODUCTOS.filter(p => p.foto || verTodos);
+  const categorias = CATEGORIAS.filter(c => productos.some(p => p.cat === c.id));
+  const producto = id => productos.find(p => p.id === id);
   const precioDe = p => (Number.isFinite(p.precio) && p.precio > 0 ? p.precio : null);
   const esSF = p => p.cat === "sugar-free" || !!p.sf;
 
@@ -71,10 +75,10 @@
   }
 
   function pintarCatalogo() {
-    $(".filtros").innerHTML = [{ id: "todos", nombre: "Todos" }, ...CATEGORIAS]
+    $(".filtros").innerHTML = [{ id: "todos", nombre: "Todos" }, ...categorias]
       .map(c => `<button data-filtro="${c.id}" aria-pressed="${c.id === filtro}">${c.nombre}</button>`).join("");
-    $("#catalogo").innerHTML = CATEGORIAS.filter(c => filtro === "todos" || c.id === filtro).map(c => {
-      const lista = PRODUCTOS.filter(p => p.cat === c.id), subs = [...new Set(lista.map(p => p.sub))];
+    $("#catalogo").innerHTML = categorias.filter(c => filtro === "todos" || c.id === filtro).map(c => {
+      const lista = productos.filter(p => p.cat === c.id), subs = [...new Set(lista.map(p => p.sub))];
       return `<div class="grupo"><div class="in">
         <header><h2>${c.nombre}</h2><p>${c.texto}</p></header>
         ${subs.map(s => bloque(lista.filter(p => p.sub === s), s, c.notas?.[s])).join("")}

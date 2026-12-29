@@ -16,6 +16,10 @@ const WHATSAPP_LINK = "https://wa.link/f8imzi";
 const SEMANA = [8 * 60, 18 * 60 + 30];
 const HORARIO = [[9 * 60, 18 * 60], SEMANA, SEMANA, SEMANA, SEMANA, SEMANA, SEMANA];
 
+/* Productos sin foto: false = no se muestran en la tienda (siguen guardados abajo).
+   Al ponerle foto a uno, aparece solo. Con true se muestran todos. */
+const MOSTRAR_SIN_FOTO = false;
+
 const CATEGORIAS = [
   { id: "panaderia",    nombre: "Panadería",          texto: "Panes libres de gluten para la mesa de todos los días." },
   { id: "salados",      nombre: "Pasteles y Salados", texto: "Hojaldres, cachitos y bocados para resolver el desayuno o el almuerzo." },
@@ -36,8 +40,8 @@ const CATEGORIAS = [
 ];
 
 /* precio: en dólares. null = la tienda muestra "Consultar" y no lo suma.
-   foto:   archivo dentro de img/. Sin foto, el producto sale en formato de carta;
-           al agregarle una, pasa solo a tarjeta con imagen.
+   foto:   archivo dentro de img/. Sin foto, el producto queda oculto o sale en
+           formato de carta, según MOSTRAR_SIN_FOTO.
    llena:  true si la foto tiene su propio fondo y debe cubrir la tarjeta.
    sub:    subtítulo opcional dentro de la categoría. Su aclaratoria va en "notas", en CATEGORIAS.
    sf:     true si es Sugar Free y está fuera de esa categoría. */
