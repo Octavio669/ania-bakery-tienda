@@ -76,7 +76,7 @@ const PRODUCTOS = [
   { id: "tiramisu", cat: "frios", nombre: "Tiramisú", precio: 7.50, foto: "tiramisu.webp", llena: true, desc: "Capas de bizcocho sin gluten, café y crema." },
   { id: "pie-limon", cat: "frios", nombre: "Pie de Limón", precio: 7.50, foto: "pie-limon.webp", llena: true, desc: "Crema de limón y merengue tostado sobre una base sin gluten." },
   { id: "selva-negra", cat: "frios", nombre: "Selva Negra", precio: 7.50, foto: "selva-negra-porcion.webp", llena: true, desc: "Bizcocho de chocolate sin gluten, crema y cerezas." },
-  { id: "tres-leches", cat: "frios", nombre: "Tres Leches", precio: 7.50, foto: "tres-leches.webp", desc: "Bizcocho sin gluten bañado en tres leches." },
+  { id: "tres-leches", cat: "frios", nombre: "Tres Leches", precio: 7.50, foto: "tres-leches-porcion.webp", llena: true, desc: "Bizcocho sin gluten bañado en tres leches." },
   { id: "opera", cat: "frios", nombre: "Ópera", precio: 7.50, foto: "opera.webp", llena: true, desc: "Capas finas de bizcocho, café y chocolate." },
   { id: "frasier", cat: "frios", nombre: "Frasier", precio: 7.50, foto: "frasier.webp", llena: true, desc: "Bizcocho sin gluten, crema y fresas." },
 
