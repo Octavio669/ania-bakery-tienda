@@ -47,10 +47,12 @@ const CATEGORIAS = [
    sf:     true si es Sugar Free y está fuera de esa categoría. */
 /* Fotos por reemplazar: guarda la nueva en img/ con el mismo nombre y se actualiza sola.
      Pastel de queso de cabra y espinaca -> hojaldre-cabra-espinaca.webp
-     Mini Lunch       -> mini-lunch.webp
-     Palmeritas Pack  -> palmeritas-pack.webp
-     Ópera            -> opera.webp (también la usa la Ópera entera)
      Fraisier porción -> frasier.webp
+   Fotos compartidas (para separarlas, guarda otro archivo y cambia "foto" en el producto):
+     Brownie y Brownie entero -> brownie.webp
+     Palmeritas y Palmeritas Pack -> palmeritas-sf.webp
+     Mini Lunch -> hojaldre-cabra-espinaca.webp
+     Ópera en porción y entera -> opera.webp
    Fotos de referencia: cappelletti.webp y ravioli.webp */
 const PRODUCTOS = [
   // ---------- Panadería ----------
@@ -66,7 +68,7 @@ const PRODUCTOS = [
   { id: "hojaldre-pollo-queso", cat: "salados", nombre: "Pastel de Hojaldre Pollo y Queso Amarillo", precio: 6.50, foto: "hojaldre-pollo-queso.webp", llena: true, desc: "Hojaldre sin gluten relleno de pollo y queso amarillo." },
   { id: "hojaldre-pollo", cat: "salados", nombre: "Pastel de Hojaldre Pollo", precio: 8.00, foto: "hojaldre-pollo.webp", llena: true, desc: "Hojaldre sin gluten relleno de pollo." },
   { id: "hojaldre-cordero", cat: "salados", nombre: "Pastel de Hojaldre Carne Mechada de Cordero", precio: 6.00, foto: "hojaldre-cordero.webp", llena: true, desc: "Hojaldre sin gluten relleno de cordero mechado." },
-  { id: "mini-lunch", cat: "salados", nombre: "Mini Lunch", precio: 6.00, foto: "mini-lunch.webp", llena: true, desc: "Hojaldre sin gluten relleno de jamón de pavo y queso amarillo." },
+  { id: "mini-lunch", cat: "salados", nombre: "Mini Lunch", precio: 6.00, foto: "hojaldre-cabra-espinaca.webp", llena: true, desc: "Hojaldre sin gluten relleno de jamón de pavo y queso amarillo." },
   { id: "cachito-jamon", cat: "salados", nombre: "Cachito de Jamón de Pavo", precio: 7.00, foto: "cachito-jamon.webp", llena: true, desc: "El desayuno venezolano, relleno de jamón de pavo y sin gluten." },
   { id: "cachito-pavo-queso", cat: "salados", nombre: "Cachito de Pavo y Queso Crema de Cabra", precio: 7.00, desc: "Relleno de jamón de pavo y queso crema de cabra." },
   { id: "cachito-tocineta", cat: "salados", nombre: "Cachito de Jamón y Tocineta", precio: 7.00, desc: "Relleno de jamón de pierna y tocineta." },
@@ -75,7 +77,7 @@ const PRODUCTOS = [
   // ---------- Postres Secos ----------
   { id: "palmera", cat: "secos", nombre: "Palmera Tradicional", precio: 4.50, foto: "palmera.webp", llena: true, desc: "Hojaldre caramelizado y crujiente, sin gluten." },
   { id: "palmera-chocolate", cat: "secos", nombre: "Palmera con Chocolate", precio: 5.00, foto: "palmera-chocolate.webp", llena: true, desc: "La palmera de siempre, con chocolate." },
-  { id: "palmeritas-pack", cat: "secos", nombre: "Palmeritas Pack", precio: 7.50, foto: "palmeritas-pack.webp", llena: true, desc: "Paquete de palmeritas para compartir." },
+  { id: "palmeritas-pack", cat: "secos", nombre: "Palmeritas Pack", precio: 7.50, foto: "palmeritas-sf.webp", llena: true, desc: "Paquete de palmeritas para compartir." },
   { id: "palmeritas-tripack", cat: "secos", nombre: "Tripack de Palmeritas", precio: 3.50, foto: "palmeritas-tripack.webp", llena: true, desc: "Tres palmeritas para llevar." },
   { id: "alfajor", cat: "secos", nombre: "Alfajor", precio: 5.00, foto: "alfajor.webp", llena: true, desc: "Dos galletas suaves con relleno dulce y coco en el borde." },
   { id: "chocochips-pack", cat: "secos", nombre: "Chocochips Pack", precio: 8.00, foto: "chocochips-pack.webp", llena: true, desc: "Paquete de galletas con chips de chocolate." },
