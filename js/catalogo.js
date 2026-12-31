@@ -5,11 +5,11 @@
    ============================================================ */
 
 /* WHATSAPP
-   Número con código de país y solo dígitos. Es el mismo del enlace wa.link/f8imzi.
+   Número con código de país y solo dígitos.
    Si lo dejas vacío (""), se abre WHATSAPP_LINK y la tienda copia el pedido
    para que el cliente lo pegue, porque esos enlaces no aceptan texto. */
-const WHATSAPP_NUMBER = "584127392544";
-const WHATSAPP_LINK = "https://wa.link/f8imzi";
+const WHATSAPP_NUMBER = "584222100401";
+const WHATSAPP_LINK = "https://wa.me/584222100401";
 
 /* Horario en hora de Caracas, en minutos desde medianoche: [abre, cierra].
    Orden: domingo, lunes, martes, miércoles, jueves, viernes, sábado. */
