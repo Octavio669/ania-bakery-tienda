@@ -36,6 +36,7 @@
   }
 
   /* ---------- Piezas ---------- */
+  const texto = p => esc(p.desc) + (p.ingr ? `<span class="ingr"><b>Ingredientes:</b> ${esc(p.ingr)}</span>` : "");
   const foto = (p, carga = "lazy") => `<div class="foto${p.llena ? " llena" : ""}"><img src="img/${p.foto}" alt="${esc(p.nombre)}" width="640" height="640" loading="${carga}"></div>`;
   const precioHTML = p => precioDe(p) === null ? `<span class="precio pend">Consultar</span>` : `<span class="precio">${usd(p.precio)}</span>`;
   const sello = p => esSF(p) ? `<span class="sello">Sugar Free</span>` : "";
@@ -50,13 +51,13 @@
       ${foto(p)}${sello(p)}
       <div class="info">
         <h4><button data-ver="${p.id}">${esc(p.nombre)}</button></h4>
-        <p>${esc(p.desc)}</p>
+        <p>${texto(p)}</p>
         <div class="pie"></div>
       </div>
     </article>`;
   const renglon = p => `
     <article class="fila" data-card="${p.id}">
-      <div class="info"><h4>${esc(p.nombre)}</h4>${sello(p)}<p>${esc(p.desc)}</p></div>
+      <div class="info"><h4>${esc(p.nombre)}</h4>${sello(p)}<p>${texto(p)}</p></div>
       <div class="pie"></div>
     </article>`;
 
@@ -243,7 +244,7 @@
       ${foto(p, "eager")}
       <div class="cuerpo">
         ${sello(p) || `<span class="cat">${cat.nombre}</span>`}
-        <h2>${esc(p.nombre)}</h2><p class="desc">${esc(p.desc)}</p>${precioHTML(p)}
+        <h2>${esc(p.nombre)}</h2><p class="desc">${texto(p)}</p>${precioHTML(p)}
         <p class="ayuda">Libre de gluten. Si tienes otra alergia, escríbela en la nota del pedido.</p>
       </div>
       <div class="accion"><div id="d-cant"></div><button class="btn choco" id="d-ok"></button></div>`;

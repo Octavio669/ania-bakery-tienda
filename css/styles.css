@@ -90,6 +90,7 @@ h4{margin:0;font:600 19px/1.15 var(--titulo);letter-spacing:-.015em;text-wrap:ba
 h4 button{font:inherit;letter-spacing:inherit;text-align:left}
 h4 button::after{content:"";position:absolute;inset:0;z-index:1}
 .info p{font-size:14px;line-height:1.45;color:var(--suave);margin:6px 0 12px}
+.ingr{display:block}.ingr b{font-weight:600}
 .pie{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:48px}
 .precio{font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
 .precio.pend{font-size:14px;font-weight:600;color:var(--suave)}
