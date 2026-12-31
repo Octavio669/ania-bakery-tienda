@@ -93,7 +93,7 @@ const PRODUCTOS = [
   { id: "sf-galleta-limon", cat: "sugar-free", sub: "Secos", nombre: "Galleta de Limón", precio: 5.50, foto: "galleta-limon-sf.webp", llena: true, desc: "Galleta cítrica de limón. Contiene almendra." },
   { id: "sf-galleta-coco", cat: "sugar-free", sub: "Secos", nombre: "Galleta de Coco", precio: 4.00, foto: "galleta-coco.webp", llena: true, desc: "Galleta de coco." },
   { id: "sf-chocochips-pack", cat: "sugar-free", sub: "Secos", nombre: "Chocochips Pack Sugar Free", precio: 8.00, foto: "chocochips-pack.webp", llena: true, desc: "Paquete de galletas con chips de chocolate sin azúcar." },
-  { id: "sf-galletas-naranja", cat: "sugar-free", sub: "Secos", nombre: "Galletas de Naranja Pack", precio: 6.00, foto: "galletas-naranja.webp", llena: true, desc: "Paquete de galletas de naranja." },
+  { id: "sf-galletas-naranja", cat: "sugar-free", sub: "Secos", nombre: "Galletas de Naranja Pack", precio: 6.00, desc: "Paquete de galletas de naranja." },
   { id: "sf-hojaldrito-pistacho", cat: "sugar-free", sub: "Secos", nombre: "Hojaldrito de Pistacho", precio: 5.00, foto: "hojaldrito-pistacho.webp", llena: true, desc: "Hojaldre relleno de crema de pistacho, con pistachos por encima." },
   { id: "sf-chocolate-muffins", cat: "sugar-free", sub: "Secos", nombre: "Chocolate Muffins", precio: 5.50, foto: "muffin-chocolate.webp", desc: "Muffin de chocolate con chips." },
   { id: "sf-carrot-muffins", cat: "sugar-free", sub: "Secos", nombre: "Carrot Muffins", precio: 4.50, foto: "muffin-zanahoria.webp", llena: true, desc: "Muffin de zanahoria con cubierta cremosa." },
