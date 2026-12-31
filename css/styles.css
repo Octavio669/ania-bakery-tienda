@@ -115,6 +115,17 @@ h4 button::after{content:"";position:absolute;inset:0;z-index:1}
 .fila.on .pie{flex-direction:column;align-items:flex-end;gap:6px}
 .fila .paso button{width:44px;height:44px}
 
+/* Catering */
+.catering{padding-block:44px 52px}
+.catering img{width:100%;height:auto;border-radius:var(--r)}
+.catering h2{font-size:clamp(32px,8vw,46px);margin-top:26px}
+.catering .bajada{margin-top:10px;font-size:18px;color:var(--suave);max-width:40ch}
+.catering ul{list-style:none;margin:22px 0;padding:0;display:grid;gap:12px}
+.catering li{display:flex;gap:12px;font-weight:600;line-height:28px}
+.catering li svg{width:28px;height:28px;padding:6px;border-radius:50%;background:var(--malva);color:#2F1B13;stroke-width:2.6}
+.catering .promesa{padding:18px 20px;border-radius:var(--r);background:var(--rosa);max-width:56ch}
+.catering .btn{width:100%;margin-top:22px}
+
 /* Harinas */
 .harinas{background:var(--malva);color:#2F1B13;padding-block:52px}
 .harinas .in>div p{margin-top:12px;font-weight:500;max-width:44ch}
@@ -226,6 +237,7 @@ dialog[open]::backdrop{animation:aparece .25s}
   #detalle .accion{padding:16px 24px}
   #carrito{width:460px}
 }
+@media(min-width:620px){.catering .btn{width:auto}}
 @media(min-width:620px) and (max-width:899px){
   .hero{min-height:0}.escena{flex:none;height:460px;max-height:none}
   .hero-txt{padding-bottom:44px}.hero .btn{width:auto;flex:1}
@@ -263,6 +275,9 @@ dialog[open]::backdrop{animation:aparece .25s}
   .pocas .card .foto{flex:1;aspect-ratio:auto;min-height:280px}.pocas .card .foto img{position:absolute;inset:0}.pocas .card .info{flex:none}
   .pocas.dos{grid-template-columns:1fr 1fr}.pocas.dos .grid{gap:20px}
   .pocas .carta{margin:0}.pocas .carta.corta{grid-template-columns:1fr}
+  .catering{padding-block:80px}
+  .catering .in{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:center}
+  .catering h2{margin:0}
   .harinas{padding-block:80px}
   .harinas .in{display:grid;grid-template-columns:1fr 1fr;gap:28px 72px}
   .harinas ul{margin:0;grid-row:1/3;grid-column:2}.harinas b{font-size:44px}.harinas li{padding:18px 0}

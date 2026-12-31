@@ -28,6 +28,7 @@
   <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.200-4A8 8 0 1 1 8.200 18.900L4 20Z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l.8-1.700-2.100-1-1 .9c-1.200-.5-2-1.400-2.500-2.500l.9-1-1-2L9 8.500Z"/></symbol>
 </svg>
 
@@ -40,6 +41,7 @@
     <a href="#menu" data-ir="todos">Menú</a>
     <a href="#menu" data-ir="sugar-free">Sin Azúcar</a>
     <a href="#menu" data-ir="congelados">Congelados</a>
+    <a href="#catering">Catering</a>
     <a href="#visitanos">Visítanos</a>
   </nav>
   <div class="acciones">
@@ -71,6 +73,24 @@
   <section id="menu" aria-label="Menú">
     <div class="filtros" role="group" aria-label="Filtrar por categoría"></div>
     <div id="catalogo"></div>
+  </section>
+
+  <section id="catering" class="catering">
+    <div class="in">
+      <img src="img/catering.webp" width="904" height="512" loading="lazy" alt="Food truck rosado y carrito de estación interactiva de Ania Gluten Free en un jardín">
+      <div>
+        <h2>Catering Gluten Free</h2>
+        <p class="bajada">Ofrecemos un servicio de estación interactiva y catering</p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Perros calientes gourmet</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Tequeños</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Nuggets</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Llevamos nuestra panadería a tus momentos especiales</li>
+        </ul>
+        <p class="promesa"><strong>Garantizamos el sabor tradicional y la textura perfecta</strong> que a todos les encanta, con la tranquilidad de un producto seguro para celíacos y personas con sensibilidad al gluten.</p>
+        <a class="btn choco" id="cotizar" target="_blank" rel="noopener" href="https://wa.me/584127392544"><svg aria-hidden="true"><use href="#i-wa"/></svg>Cotizar catering</a>
+      </div>
+    </div>
   </section>
 
   <section class="harinas">

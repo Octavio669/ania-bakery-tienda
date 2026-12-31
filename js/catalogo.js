@@ -33,7 +33,6 @@ const CATEGORIAS = [
       "Tortas enteras Sugar Free": "Con un día de anticipación. Decoración temática: $10 adicionales.",
       "Coffee Cakes enteros": "Con un día de anticipación. Decoración temática: $10 adicionales.",
       "Panes y donuts": "Los preparamos bajo pedido.",
-      "Catering": "Llevamos nuestra panadería a tus momentos especiales.",
     } },
   { id: "navidad",      nombre: "Navidad",            texto: "Los sabores de la temporada, sin gluten." },
   { id: "congelados",   nombre: "Congelados",         texto: "Para tener en casa y preparar cuando quieras." },
@@ -136,7 +135,6 @@ const PRODUCTOS = [
   { id: "pan-multicereal", cat: "encargo", sub: "Panes y donuts", nombre: "Pan Multicereal", precio: 8.00, foto: "pan-multicereal.webp", llena: true, desc: "Con cereales y semillas, sin gluten." },
   { id: "croissant", cat: "encargo", sub: "Panes y donuts", nombre: "Croissant", precio: 4.50, foto: "croissant.webp", llena: true, desc: "Hojaldrado y dorado, sin gluten." },
   { id: "sf-donuts", cat: "encargo", sub: "Panes y donuts", sf: true, nombre: "Donuts", precio: 4.00, foto: "donuts.webp", llena: true, desc: "Donas sin gluten, endulzadas con stevia y alulosa." },
-  { id: "enc-catering", cat: "encargo", sub: "Catering", nombre: "Catering Gluten Free", precio: null, foto: "catering.webp", llena: true, desc: "Estación interactiva y catering para tus eventos: perros calientes gourmet, tequeños y nuggets." },
 
   // ---------- Navidad (al terminar la temporada, borra este bloque y su línea en CATEGORIAS) ----------
   { id: "nav-pan-jamon", cat: "navidad", sub: "Clásicos", nombre: "Pan de Jamón 960 g", precio: 28.00, desc: "Jamón ahumado, tocineta, aceitunas y pasas." },

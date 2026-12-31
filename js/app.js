@@ -66,7 +66,7 @@
   function bloque(lista, titulo, nota) {
     const con = lista.filter(p => p.foto), sin = lista.filter(p => !p.foto), n = con.length;
     // En escritorio, las primeras tarjetas crecen para que ninguna fila quede coja
-    const cols = n === 1 && !sin.length ? "destaca" : n % 3 === 0 ? "tres" : n % 4 === 3 ? "destaca" : n % 4 === 2 && n > 2 ? "destaca dobles" : n % 3 === 2 && n % 4 ? "tres destaca" : "";
+    const cols = n % 3 === 0 ? "tres" : n % 4 === 3 ? "destaca" : n % 4 === 2 && n > 2 ? "destaca dobles" : n % 3 === 2 && n % 4 ? "tres destaca" : "";
     return `${titulo ? `<h3 class="sub">${esc(titulo)}</h3>` : ""}${nota ? `<p class="nota">${esc(nota)}</p>` : ""}
       <div class="bloque ${con.length && con.length < 3 && sin.length ? (con.length === 2 ? "pocas dos" : "pocas") : ""}">
         ${con.length ? `<div class="grid ${cols}">${con.map((p, i) => tarjeta(p, i < (cols.includes("dobles") ? 2 : cols.includes("destaca") ? 1 : 0))).join("")}</div>` : ""}
@@ -278,6 +278,9 @@
   }
 
   /* ---------- Menú móvil ---------- */
+  // Catering: abre WhatsApp con la consulta ya escrita
+  if (NUMERO && $("#cotizar")) $("#cotizar").href = `https://wa.me/${NUMERO}?text=${encodeURIComponent("¡Hola, Ania Bakery! Quiero cotizar el servicio de Catering Gluten Free para un evento.\n\n*Fecha:* \n*Lugar:* \n*Cantidad de personas:* \n\n¿Me confirman disponibilidad y precios? ¡Gracias!")}`;
+
   const nav = $(".top nav"), hamb = $(".hamb");
   function menuMovil(abrir) { nav.classList.toggle("ver", abrir); hamb.setAttribute("aria-expanded", abrir); }
   document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("ver")) { menuMovil(false); hamb.focus(); } });
