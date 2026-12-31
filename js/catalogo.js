@@ -31,7 +31,7 @@ const CATEGORIAS = [
     notas: {
       "Tortas enteras": "Pídelas con un día de anticipación. Si la quieres con decoración temática personalizada, son $10 adicionales.",
       "Tortas enteras Sugar Free": "Con un día de anticipación. Decoración temática: $10 adicionales.",
-      "Coffee Cakes enteros": "Con un día de anticipación. Decoración temática: $10 adicionales.",
+      "Coffee Cakes enteros": "Con un día de anticipación.",
       "Panes y donuts": "Los preparamos bajo pedido.",
     } },
   { id: "navidad",      nombre: "Navidad",            texto: "Los sabores de la temporada, sin gluten." },
@@ -45,6 +45,13 @@ const CATEGORIAS = [
    llena:  true si la foto tiene su propio fondo y debe cubrir la tarjeta.
    sub:    subtítulo opcional dentro de la categoría. Su aclaratoria va en "notas", en CATEGORIAS.
    sf:     true si es Sugar Free y está fuera de esa categoría. */
+/* Fotos por reemplazar: guarda la nueva en img/ con el mismo nombre y se actualiza sola.
+     Pastel de queso de cabra y espinaca -> hojaldre-cabra-espinaca.webp
+     Mini Lunch       -> mini-lunch.webp
+     Palmeritas Pack  -> palmeritas-pack.webp
+     Ópera            -> opera.webp (también la usa la Ópera entera)
+     Fraisier porción -> frasier.webp
+   Fotos de referencia: cappelletti.webp y ravioli.webp */
 const PRODUCTOS = [
   // ---------- Panadería ----------
   { id: "pinita", cat: "panaderia", nombre: "Piñita", precio: 2.50, foto: "pinita.webp", llena: true, desc: "Panecillo suave con azúcar por encima, libre de gluten." },
@@ -56,11 +63,11 @@ const PRODUCTOS = [
 
   // ---------- Pasteles y Salados ----------
   { id: "hojaldre-cabra-espinaca", cat: "salados", nombre: "Pastel de Hojaldre Queso Cabra y Espinaca", precio: 7.00, foto: "hojaldre-cabra-espinaca.webp", llena: true, desc: "Hojaldre sin gluten relleno de queso de cabra y espinaca." },
-  { id: "hojaldre-pollo-queso", cat: "salados", nombre: "Pastel de Hojaldre Pollo y Queso Amarillo", precio: 6.50, foto: "hojaldre-pollo-queso.webp", desc: "Hojaldre sin gluten relleno de pollo y queso amarillo." },
+  { id: "hojaldre-pollo-queso", cat: "salados", nombre: "Pastel de Hojaldre Pollo y Queso Amarillo", precio: 6.50, foto: "hojaldre-pollo-queso.webp", llena: true, desc: "Hojaldre sin gluten relleno de pollo y queso amarillo." },
   { id: "hojaldre-pollo", cat: "salados", nombre: "Pastel de Hojaldre Pollo", precio: 8.00, foto: "hojaldre-pollo.webp", llena: true, desc: "Hojaldre sin gluten relleno de pollo." },
   { id: "hojaldre-cordero", cat: "salados", nombre: "Pastel de Hojaldre Carne Mechada de Cordero", precio: 6.00, foto: "hojaldre-cordero.webp", llena: true, desc: "Hojaldre sin gluten relleno de cordero mechado." },
   { id: "mini-lunch", cat: "salados", nombre: "Mini Lunch", precio: 6.00, foto: "mini-lunch.webp", llena: true, desc: "Hojaldre sin gluten relleno de jamón de pavo y queso amarillo." },
-  { id: "cachito-jamon", cat: "salados", nombre: "Cachito de Jamón de Pavo", precio: 7.00, foto: "cachito-jamon.webp", desc: "El desayuno venezolano, relleno de jamón de pavo y sin gluten." },
+  { id: "cachito-jamon", cat: "salados", nombre: "Cachito de Jamón de Pavo", precio: 7.00, foto: "cachito-jamon.webp", llena: true, desc: "El desayuno venezolano, relleno de jamón de pavo y sin gluten." },
   { id: "cachito-pavo-queso", cat: "salados", nombre: "Cachito de Pavo y Queso Crema de Cabra", precio: 7.00, desc: "Relleno de jamón de pavo y queso crema de cabra." },
   { id: "cachito-tocineta", cat: "salados", nombre: "Cachito de Jamón y Tocineta", precio: 7.00, desc: "Relleno de jamón de pierna y tocineta." },
   { id: "strudel-manzana", cat: "salados", nombre: "Strudel de Manzana", precio: 7.00, foto: "strudel-manzana.webp", llena: true, desc: "Masa sin gluten rellena de manzana." },
@@ -77,7 +84,6 @@ const PRODUCTOS = [
   { id: "rollitos-canela", cat: "secos", nombre: "Rollitos de Canela", precio: 4.50, foto: "rollitos-canela.webp", llena: true, desc: "Rollitos de masa sin gluten con canela." },
 
   // ---------- Postres Fríos ----------
-  { id: "tiramisu", cat: "frios", nombre: "Tiramisú", precio: 7.50, foto: "tiramisu.webp", llena: true, desc: "Capas de bizcocho sin gluten, café y crema." },
   { id: "pie-limon", cat: "frios", nombre: "Pie de Limón", precio: 7.50, foto: "pie-limon.webp", llena: true, desc: "Crema de limón y merengue tostado sobre una base sin gluten." },
   { id: "selva-negra", cat: "frios", nombre: "Selva Negra", precio: 7.50, foto: "selva-negra-porcion.webp", llena: true, desc: "Bizcocho de chocolate sin gluten, crema y cerezas." },
   { id: "tres-leches", cat: "frios", nombre: "Tres Leches", precio: 7.50, foto: "tres-leches-porcion.webp", llena: true, desc: "Bizcocho sin gluten bañado en tres leches." },
@@ -85,7 +91,7 @@ const PRODUCTOS = [
   { id: "frasier", cat: "frios", nombre: "Frasier", precio: 7.50, foto: "frasier.webp", llena: true, desc: "Bizcocho sin gluten, crema y fresas." },
 
   // ---------- Sugar Free ----------
-  { id: "sf-brownie", cat: "sugar-free", sub: "Secos", nombre: "Brownie", precio: 9.00, foto: "brownie.webp", desc: "Intenso de chocolate, sin gluten ni azúcar. Contiene almendra." },
+  { id: "sf-brownie", cat: "sugar-free", sub: "Secos", nombre: "Brownie", precio: 9.00, foto: "brownie.webp", llena: true, desc: "Intenso de chocolate, sin gluten ni azúcar. Contiene almendra." },
   { id: "sf-brookie", cat: "sugar-free", sub: "Secos", nombre: "Brookie", precio: 8.00, foto: "brookie.webp", llena: true, desc: "Mitad brownie, mitad galleta. Contiene almendra y coco." },
   { id: "sf-palmeritas", cat: "sugar-free", sub: "Secos", nombre: "Palmeritas", precio: 10.50, foto: "palmeritas-sf.webp", llena: true, desc: "Hojaldre crujiente, sin gluten ni azúcar." },
   { id: "sf-chocolate-cookies", cat: "sugar-free", sub: "Secos", nombre: "Galleta de Chocolate", precio: 5.50, foto: "chocolate-cookies.webp", llena: true, desc: "Galleta de chocolate. Contiene almendra." },
@@ -95,8 +101,6 @@ const PRODUCTOS = [
   { id: "sf-chocochips-pack", cat: "sugar-free", sub: "Secos", nombre: "Chocochips Pack Sugar Free", precio: 8.00, foto: "chocochips-pack.webp", llena: true, desc: "Paquete de galletas con chips de chocolate sin azúcar." },
   { id: "sf-galletas-naranja", cat: "sugar-free", sub: "Secos", nombre: "Galletas de Naranja Pack", precio: 6.00, desc: "Paquete de galletas de naranja." },
   { id: "sf-hojaldrito-pistacho", cat: "sugar-free", sub: "Secos", nombre: "Hojaldrito de Pistacho", precio: 5.00, foto: "hojaldrito-pistacho.webp", llena: true, desc: "Hojaldre relleno de crema de pistacho, con pistachos por encima." },
-  { id: "sf-chocolate-muffins", cat: "sugar-free", sub: "Secos", nombre: "Chocolate Muffins", precio: 5.50, foto: "muffin-chocolate.webp", desc: "Muffin de chocolate con chips." },
-  { id: "sf-carrot-muffins", cat: "sugar-free", sub: "Secos", nombre: "Carrot Muffins", precio: 4.50, foto: "muffin-zanahoria.webp", llena: true, desc: "Muffin de zanahoria con cubierta cremosa." },
   { id: "sf-choco-parchita", cat: "sugar-free", sub: "Fríos", nombre: "Choco Parchita", precio: 9.50, foto: "choco-parchita.webp", llena: true, desc: "Chocolate con el toque ácido de la parchita." },
   { id: "sf-cheesecake-fresa", cat: "sugar-free", sub: "Fríos", nombre: "Cheesecake de Fresa", precio: 9.50, foto: "cheesecake-fresa-sf.webp", llena: true, desc: "Cremoso de queso con fresa." },
   { id: "sf-tiramisu", cat: "sugar-free", sub: "Fríos", nombre: "Tiramisú SF", precio: 9.50, foto: "tiramisu.webp", llena: true, desc: "Nuestro tiramisú, sin azúcar." },
@@ -112,18 +116,18 @@ const PRODUCTOS = [
   { id: "enc-cheesecake-fresa", cat: "encargo", sub: "Tortas enteras", nombre: "Cheesecake de Fresa 2100 g", precio: 60.00, foto: "cheesecake-fresa-entero.webp", llena: true, desc: "Con fresa y queso crema de cabra." },
   { id: "enc-cheesecake-parchita", cat: "encargo", sub: "Tortas enteras", nombre: "Cheesecake de Parchita 2100 g", precio: 60.00, foto: "cheesecake-parchita.webp", llena: true, desc: "Con parchita y queso crema de cabra." },
   { id: "enc-opera", cat: "encargo", sub: "Tortas enteras", nombre: "Ópera 1000 g", precio: 60.00, foto: "opera.webp", llena: true, desc: "Capas de bizcocho, café y chocolate." },
-  { id: "enc-selva-negra", cat: "encargo", sub: "Tortas enteras", nombre: "Selva Negra 2100 g", precio: 60.00, foto: "selva-negra.webp", desc: "Chocolate, cereza y chantilly." },
+  { id: "enc-selva-negra", cat: "encargo", sub: "Tortas enteras", nombre: "Selva Negra 2100 g", precio: 60.00, foto: "selva-negra-entera.webp", llena: true, desc: "Chocolate, cereza y chantilly." },
   { id: "enc-tiramisu", cat: "encargo", sub: "Tortas enteras", nombre: "Tiramisú Mascarpone 2100 g", precio: 60.00, foto: "tiramisu-entero.webp", desc: "Queso mascarpone, café y chantilly." },
   { id: "enc-tres-leches", cat: "encargo", sub: "Tortas enteras", nombre: "Tres Leches 1800 g", precio: 60.00, foto: "tres-leches-entero.webp", llena: true, desc: "Con leche de cabra y canela." },
-  { id: "enc-brownie", cat: "encargo", sub: "Tortas enteras", nombre: "Brownie 1000 g", precio: 60.00, foto: "brownie.webp", desc: "Brownie entero de cacao. Contiene almendra." },
-  { id: "enc-fraisier", cat: "encargo", sub: "Tortas enteras", nombre: "Fraisier 2000 g", precio: 60.00, foto: "frasier.webp", llena: true, desc: "Bizcocho, fresa y chantilly." },
+  { id: "enc-brownie", cat: "encargo", sub: "Tortas enteras", nombre: "Brownie 1000 g", precio: 60.00, foto: "brownie.webp", llena: true, desc: "Brownie entero de cacao. Contiene almendra." },
+  { id: "enc-fraisier", cat: "encargo", sub: "Tortas enteras", nombre: "Fraisier 2000 g", precio: 60.00, foto: "fraisier-entero.webp", llena: true, desc: "Bizcocho, fresa y chantilly." },
   { id: "enc-pavlova", cat: "encargo", sub: "Tortas enteras", nombre: "Pavlova 1200 g", precio: 60.00, foto: "pavlova.webp", llena: true, desc: "Merengue con arequipe, chantilly y fresa." },
   { id: "enc-pie-limon", cat: "encargo", sub: "Tortas enteras", nombre: "Pie de Limón 1100 g", precio: 60.00, foto: "pie-limon-entero.webp", llena: true, desc: "Crema de limón y merengue." },
   { id: "enc-decoracion", cat: "encargo", sub: "Tortas enteras", nombre: "Decoración temática", precio: 10.00, foto: "decoracion-tematica.webp", llena: true, desc: "Adicional para tu torta entera. Cuéntanos el tema en la nota del pedido." },
   { id: "enc-sf-choco-parchita", cat: "encargo", sub: "Tortas enteras Sugar Free", sf: true, nombre: "Choco Parchita 1800 g", precio: 70.00, desc: "Chocolate sin azúcar, crema de leche y parchita." },
   { id: "enc-sf-chocolate", cat: "encargo", sub: "Tortas enteras Sugar Free", sf: true, nombre: "Cake de Chocolate 2000 g", precio: 70.00, foto: "cake-chocolate.webp", llena: true, desc: "Bizcocho con chocolate sin azúcar." },
   { id: "enc-sf-cheesecake-fresa", cat: "encargo", sub: "Tortas enteras Sugar Free", sf: true, nombre: "Cheesecake de Fresa 2000 g", precio: 80.00, foto: "cheesecake-fresa-entero.webp", llena: true, desc: "Con fresa y queso crema de vaca." },
-  { id: "enc-sf-brownie", cat: "encargo", sub: "Tortas enteras Sugar Free", sf: true, nombre: "Brownie 1100 g", precio: 70.00, foto: "brownie.webp", desc: "Con chocolate sin azúcar. Contiene almendra." },
+  { id: "enc-sf-brownie", cat: "encargo", sub: "Tortas enteras Sugar Free", sf: true, nombre: "Brownie 1100 g", precio: 70.00, foto: "brownie.webp", llena: true, desc: "Con chocolate sin azúcar. Contiene almendra." },
   { id: "enc-sf-milhojas", cat: "encargo", sub: "Tortas enteras Sugar Free", sf: true, nombre: "Milhojas 1200 g", precio: 70.00, foto: "milhoja.webp", llena: true, desc: "Capas de hojaldre con arequipe sin azúcar." },
   { id: "enc-sf-quesi-pro", cat: "encargo", sub: "Tortas enteras Sugar Free", sf: true, nombre: "Quesi-Pro 980 g", precio: 55.00, desc: "Con leche descremada y proteína de suero." },
   { id: "enc-cc-limon", cat: "encargo", sub: "Coffee Cakes enteros", sf: true, nombre: "Coffee Cake de Limón 800 g", precio: 40.00, foto: "lemon-cake.webp", llena: true, desc: "Con chía y chocolate blanco sin azúcar. Contiene almendra." },
@@ -150,15 +154,14 @@ const PRODUCTOS = [
   // ---------- Congelados ----------
   { id: "tequenos-cabra", cat: "congelados", nombre: "Tequeños Queso de Cabra", precio: 16.00, foto: "congelado-tequenos-cabra.webp", llena: true, desc: "16 unidades congeladas, masa sin gluten." },
   { id: "tequenos-vaca", cat: "congelados", nombre: "Tequeños Queso de Vaca", precio: 12.00, foto: "congelado-tequenos-vaca.webp", llena: true, desc: "16 unidades congeladas, masa sin gluten." },
-  { id: "tequenos-hojaldre", cat: "congelados", nombre: "Tequeños de Hojaldre Queso de Vaca", precio: 29.00, foto: "congelado-tequenos-hojaldre.webp", llena: true, desc: "14 unidades congeladas, hojaldre sin gluten." },
   { id: "tagliatelle", cat: "congelados", nombre: "Tagliatelle", precio: 8.50, foto: "tagliatelle.webp", desc: "Pasta larga libre de gluten." },
-  { id: "cappelletti", cat: "congelados", nombre: "Cappelletti Espinaca y Queso de Cabra", precio: 10.50, desc: "Pasta rellena, libre de gluten." },
-  { id: "ravioli", cat: "congelados", nombre: "Ravioli Ragú de Cordero", precio: 12.00, desc: "Pasta rellena, libre de gluten." },
+  { id: "cappelletti", cat: "congelados", nombre: "Cappelletti Espinaca y Queso de Cabra", precio: 10.50, foto: "cappelletti.webp", llena: true, desc: "Pasta rellena, libre de gluten." },
+  { id: "ravioli", cat: "congelados", nombre: "Ravioli Ragú de Cordero", precio: 12.00, foto: "ravioli.webp", llena: true, desc: "Pasta rellena, libre de gluten." },
   { id: "masa-facil", cat: "congelados", nombre: "Masa Fácil", precio: 6.50, foto: "masa-facil.webp", llena: true, desc: "Masa sin gluten lista para usar en casa." },
 
   // ---------- Menú Deli ----------
-  { id: "deli-tequenos", cat: "deli", nombre: "Tequeños de Hojaldre Queso de Vaca", precio: 9.50, foto: "tequenos.webp", llena: true, desc: "5 unidades, hojaldre sin gluten." },
-  { id: "hot-dog", cat: "deli", nombre: "Hot Dog Tradicional", precio: 6.00, foto: "hot-dog.webp", desc: "En nuestro pan de perro caliente sin gluten." },
+  { id: "deli-tequenos", cat: "deli", nombre: "Tequeños de masa brioche de queso de cabra o vaca", precio: 9.50, foto: "tequenos.webp", llena: true, desc: "5 unidades, sin gluten." },
+  { id: "hot-dog", cat: "deli", nombre: "Hot Dog Tradicional", precio: 6.00, foto: "hot-dog.webp", llena: true, desc: "En nuestro pan de perro caliente sin gluten." },
   { id: "hot-dog-especial", cat: "deli", nombre: "Hot Dog Especial", precio: 7.00, foto: "hot-dog-especial.webp", llena: true, desc: "La versión especial, en pan sin gluten." },
   { id: "pizza-margarita", cat: "deli", nombre: "Pizza Margarita", precio: 9.50, foto: "pizza-margarita.webp", llena: true, desc: "Masa sin gluten, salsa de tomate y queso." },
 ];
